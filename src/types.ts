@@ -1,18 +1,14 @@
-export interface TourStep {
+export interface WidgetTour {
 	id: string;
+	title: string;
+	description: string;
+	steps: WidgetTourStep[];
+}
+export interface WidgetTourStep {
+	id: string; 
 	selector: string;
 	title: string;
 	content: string;
-}
-
-export interface Tour {
-	id: string;
-	title: string;
-	steps: TourStep[];
-}
-
-export interface TooltipPosition {
-	top: number;
-	left: number;
-	placement: "top" | "bottom" | "left" | "right";
+	order: number;
+	position: string | null;
 }

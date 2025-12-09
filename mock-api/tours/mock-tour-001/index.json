@@ -1,0 +1,42 @@
+{
+	"id": "mock-tour-001",
+	"title": "Welcome to Your First Tour",
+	"description": "A demo guided tour.",
+	"steps": [
+		{
+			"id": "step-1",
+			"selector": "#hero-title",
+			"title": "Welcome!",
+			"content": "This tour will guide you through the main parts of this website.",
+			"order": 1
+		},
+		{
+			"id": "step-2",
+			"selector": "#cta-button",
+			"title": "Start Here",
+			"content": "Click this button when you're ready to begin.",
+			"order": 2
+		},
+		{
+			"id": "step-3",
+			"selector": ".feature-card",
+			"title": "Features",
+			"content": "Here are some of the cool features available to you.",
+			"order": 3
+		},
+		{
+			"id": "step-4",
+			"selector": "#pricing-section",
+			"title": "Pricing",
+			"content": "Choose the plan that best fits your needs.",
+			"order": 4
+		},
+		{
+			"id": "step-5",
+			"selector": "footer",
+			"title": "You're All Set",
+			"content": "That's the end of this demo tour. Enjoy exploring!",
+			"order": 5
+		}
+	]
+}

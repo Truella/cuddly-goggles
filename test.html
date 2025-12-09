@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Widget Test</title>
+
+		<style>
+			#hero-title {
+				margin: 50px;
+				font-size: 32px;
+			}
+			#cta-button {
+				margin: 20px;
+				padding: 10px 20px;
+				background: #444;
+				color: white;
+				cursor: pointer;
+			}
+			.feature-card {
+				margin: 20px;
+				padding: 20px;
+				border: 1px solid #ccc;
+			}
+			#pricing-section {
+				margin: 40px;
+				padding: 20px;
+				border: 2px solid green;
+			}
+			footer {
+				margin-top: 80px;
+				padding: 40px;
+				background: #eee;
+			}
+		</style>
+	</head>
+
+	<body>
+		<h1 id="hero-title">Hero Title</h1>
+		<button id="cta-button">Start CTA</button>
+
+		<div class="feature-card">Feature 1</div>
+
+		<section id="pricing-section">Pricing Section</section>
+
+		<footer>Footer Content</footer>
+
+		<!-- Load the widget -->
+		<script
+			src="./dist/loader.global.js"
+			data-tour-id="mock-tour-001"
+			data-api-url="http://localhost:3000/mock-api/tours/mock-tour-001/index.json"
+		></script>
+	</body>
+</html>
