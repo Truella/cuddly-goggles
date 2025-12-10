@@ -2,53 +2,592 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<title>Widget Test</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>SaaS Platform - Widget Test</title>
 
 		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+				line-height: 1.6;
+				color: #333;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				min-height: 100vh;
+			}
+
+			/* Navigation */
+			nav {
+				background: rgba(255, 255, 255, 0.95);
+				backdrop-filter: blur(10px);
+				padding: 1rem 2rem;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+				position: sticky;
+				top: 0;
+				z-index: 1000;
+			}
+
+			.nav-container {
+				max-width: 1200px;
+				margin: 0 auto;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.logo {
+				font-size: 24px;
+				font-weight: 700;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+				background-clip: text;
+			}
+
+			.nav-links {
+				display: flex;
+				gap: 2rem;
+				list-style: none;
+			}
+
+			.nav-links a {
+				text-decoration: none;
+				color: #333;
+				font-weight: 500;
+				transition: color 0.3s;
+			}
+
+			.nav-links a:hover {
+				color: #667eea;
+			}
+
+			/* Hero Section */
+			.hero {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 80px 2rem;
+				text-align: center;
+			}
+
 			#hero-title {
-				margin: 50px;
-				font-size: 32px;
-			}
-			#cta-button {
-				margin: 20px;
-				padding: 10px 20px;
-				background: #444;
+				font-size: 56px;
+				font-weight: 800;
 				color: white;
+				margin-bottom: 20px;
+				letter-spacing: -0.02em;
+				line-height: 1.2;
+			}
+
+			.hero-subtitle {
+				font-size: 20px;
+				color: rgba(255, 255, 255, 0.9);
+				margin-bottom: 40px;
+				max-width: 600px;
+				margin-left: auto;
+				margin-right: auto;
+			}
+
+			#cta-button {
+				padding: 16px 40px;
+				font-size: 18px;
+				font-weight: 600;
+				background: white;
+				color: #667eea;
+				border: none;
+				border-radius: 12px;
 				cursor: pointer;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+				transition: all 0.3s ease;
 			}
+
+			#cta-button:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+			}
+
+			#cta-button:active {
+				transform: translateY(0);
+			}
+
+			/* Features Section */
+			.features {
+				background: white;
+				padding: 80px 2rem;
+			}
+
+			.features-container {
+				max-width: 1200px;
+				margin: 0 auto;
+			}
+
+			.section-title {
+				font-size: 40px;
+				font-weight: 700;
+				text-align: center;
+				margin-bottom: 20px;
+				color: #1a1a1a;
+			}
+
+			.section-subtitle {
+				text-align: center;
+				color: #666;
+				margin-bottom: 60px;
+				font-size: 18px;
+			}
+
+			.features-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 30px;
+			}
+
 			.feature-card {
-				margin: 20px;
-				padding: 20px;
-				border: 1px solid #ccc;
+				background: #f8f9fa;
+				padding: 40px 30px;
+				border-radius: 16px;
+				border: 2px solid #e9ecef;
+				transition: all 0.3s ease;
 			}
+
+			.feature-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+				border-color: #667eea;
+			}
+
+			.feature-icon {
+				width: 60px;
+				height: 60px;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				border-radius: 12px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin-bottom: 20px;
+				font-size: 28px;
+			}
+
+			.feature-card h3 {
+				font-size: 22px;
+				margin-bottom: 12px;
+				color: #1a1a1a;
+			}
+
+			.feature-card p {
+				color: #666;
+				line-height: 1.6;
+			}
+
+			/* Pricing Section */
 			#pricing-section {
-				margin: 40px;
-				padding: 20px;
-				border: 2px solid green;
+				background: #f8f9fa;
+				padding: 80px 2rem;
 			}
+
+			.pricing-container {
+				max-width: 1200px;
+				margin: 0 auto;
+			}
+
+			.pricing-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+				gap: 30px;
+				margin-top: 60px;
+			}
+
+			.pricing-card {
+				background: white;
+				border-radius: 20px;
+				padding: 40px 30px;
+				border: 2px solid #e9ecef;
+				transition: all 0.3s ease;
+				position: relative;
+			}
+
+			.pricing-card.featured {
+				border-color: #667eea;
+				box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+				transform: scale(1.05);
+			}
+
+			.pricing-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+			}
+
+			.pricing-badge {
+				position: absolute;
+				top: -15px;
+				right: 30px;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				padding: 6px 16px;
+				border-radius: 20px;
+				font-size: 12px;
+				font-weight: 600;
+			}
+
+			.pricing-card h3 {
+				font-size: 24px;
+				margin-bottom: 10px;
+			}
+
+			.pricing-price {
+				font-size: 48px;
+				font-weight: 700;
+				color: #667eea;
+				margin: 20px 0;
+			}
+
+			.pricing-price span {
+				font-size: 18px;
+				color: #666;
+				font-weight: 400;
+			}
+
+			.pricing-features {
+				list-style: none;
+				margin: 30px 0;
+			}
+
+			.pricing-features li {
+				padding: 12px 0;
+				border-bottom: 1px solid #e9ecef;
+				color: #666;
+			}
+
+			.pricing-features li:last-child {
+				border-bottom: none;
+			}
+
+			.pricing-features li::before {
+				content: "✓";
+				color: #10b981;
+				font-weight: 700;
+				margin-right: 10px;
+			}
+
+			.pricing-button {
+				width: 100%;
+				padding: 14px;
+				border: 2px solid #667eea;
+				background: transparent;
+				color: #667eea;
+				border-radius: 10px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.3s ease;
+			}
+
+			.pricing-card.featured .pricing-button {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				border: none;
+			}
+
+			.pricing-button:hover {
+				background: #667eea;
+				color: white;
+			}
+
+			.pricing-card.featured .pricing-button:hover {
+				transform: scale(1.05);
+			}
+
+			/* Stats Section */
+			.stats {
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				padding: 80px 2rem;
+				color: white;
+			}
+
+			.stats-container {
+				max-width: 1200px;
+				margin: 0 auto;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+				gap: 40px;
+				text-align: center;
+			}
+
+			.stat-item h3 {
+				font-size: 48px;
+				font-weight: 700;
+				margin-bottom: 10px;
+			}
+
+			.stat-item p {
+				font-size: 18px;
+				opacity: 0.9;
+			}
+
+			/* Footer */
 			footer {
-				margin-top: 80px;
-				padding: 40px;
-				background: #eee;
+				background: #1a1a1a;
+				color: white;
+				padding: 60px 2rem 30px;
+			}
+
+			.footer-container {
+				max-width: 1200px;
+				margin: 0 auto;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+				gap: 40px;
+				margin-bottom: 40px;
+			}
+
+			.footer-section h4 {
+				font-size: 18px;
+				margin-bottom: 20px;
+			}
+
+			.footer-section ul {
+				list-style: none;
+			}
+
+			.footer-section ul li {
+				margin-bottom: 10px;
+			}
+
+			.footer-section a {
+				color: rgba(255, 255, 255, 0.7);
+				text-decoration: none;
+				transition: color 0.3s;
+			}
+
+			.footer-section a:hover {
+				color: white;
+			}
+
+			.footer-bottom {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding-top: 30px;
+				border-top: 1px solid rgba(255, 255, 255, 0.1);
+				text-align: center;
+				color: rgba(255, 255, 255, 0.5);
+			}
+
+			/* Responsive */
+			@media (max-width: 768px) {
+				#hero-title {
+					font-size: 36px;
+				}
+
+				.nav-links {
+					display: none;
+				}
+
+				.pricing-card.featured {
+					transform: scale(1);
+				}
 			}
 		</style>
 	</head>
 
 	<body>
-		<h1 id="hero-title">Hero Title</h1>
-		<button id="cta-button">Start CTA</button>
+		<!-- Navigation -->
+		<nav>
+			<div class="nav-container">
+				<div class="logo">🚀 SaasKit</div>
+				<ul class="nav-links">
+					<li><a href="#features">Features</a></li>
+					<li><a href="#pricing">Pricing</a></li>
+					<li><a href="#about">About</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</div>
+		</nav>
 
-		<div class="feature-card">Feature 1</div>
+		<!-- Hero Section -->
+		<section class="hero">
+			<h1 id="hero-title">Build Better Products Faster</h1>
+			<p class="hero-subtitle">
+				The all-in-one platform for modern teams. Ship features, track analytics, and grow your business with confidence.
+			</p>
+			<button id="cta-button">Start Free Trial</button>
+		</section>
 
-		<section id="pricing-section">Pricing Section</section>
+		<!-- Features Section -->
+		<section class="features" id="features">
+			<div class="features-container">
+				<h2 class="section-title">Powerful Features</h2>
+				<p class="section-subtitle">Everything you need to build and scale your product</p>
+				
+				<div class="features-grid">
+					<div class="feature-card">
+						<div class="feature-icon">⚡</div>
+						<h3>Lightning Fast</h3>
+						<p>Optimized performance ensures your users get the best experience every time.</p>
+					</div>
 
-		<footer>Footer Content</footer>
+					<div class="feature-card">
+						<div class="feature-icon">🔒</div>
+						<h3>Secure by Default</h3>
+						<p>Enterprise-grade security with end-to-end encryption and compliance certifications.</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-icon">📊</div>
+						<h3>Advanced Analytics</h3>
+						<p>Real-time insights and detailed reports to make data-driven decisions.</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-icon">🎨</div>
+						<h3>Beautiful Design</h3>
+						<p>Stunning interfaces that your users will love, built with modern design principles.</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-icon">🔧</div>
+						<h3>Easy Integration</h3>
+						<p>Connect with your favorite tools and services in just a few clicks.</p>
+					</div>
+
+					<div class="feature-card">
+						<div class="feature-icon">💬</div>
+						<h3>24/7 Support</h3>
+						<p>Our dedicated team is always here to help you succeed.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Stats Section -->
+		<section class="stats">
+			<div class="stats-container">
+				<div class="stat-item">
+					<h3>50K+</h3>
+					<p>Active Users</p>
+				</div>
+				<div class="stat-item">
+					<h3>99.9%</h3>
+					<p>Uptime</p>
+				</div>
+				<div class="stat-item">
+					<h3>150+</h3>
+					<p>Countries</p>
+				</div>
+				<div class="stat-item">
+					<h3>4.9★</h3>
+					<p>User Rating</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Pricing Section -->
+		<section id="pricing-section">
+			<div class="pricing-container">
+				<h2 class="section-title">Simple, Transparent Pricing</h2>
+				<p class="section-subtitle">Choose the plan that's right for you</p>
+				
+				<div class="pricing-grid">
+					<div class="pricing-card">
+						<h3>Starter</h3>
+						<div class="pricing-price">$9<span>/month</span></div>
+						<ul class="pricing-features">
+							<li>Up to 10 projects</li>
+							<li>5GB storage</li>
+							<li>Basic analytics</li>
+							<li>Email support</li>
+							<li>Community access</li>
+						</ul>
+						<button class="pricing-button">Get Started</button>
+					</div>
+
+					<div class="pricing-card featured">
+						<div class="pricing-badge">Most Popular</div>
+						<h3>Professional</h3>
+						<div class="pricing-price">$29<span>/month</span></div>
+						<ul class="pricing-features">
+							<li>Unlimited projects</li>
+							<li>50GB storage</li>
+							<li>Advanced analytics</li>
+							<li>Priority support</li>
+							<li>Custom integrations</li>
+							<li>Team collaboration</li>
+						</ul>
+						<button class="pricing-button">Get Started</button>
+					</div>
+
+					<div class="pricing-card">
+						<h3>Enterprise</h3>
+						<div class="pricing-price">$99<span>/month</span></div>
+						<ul class="pricing-features">
+							<li>Everything in Pro</li>
+							<li>Unlimited storage</li>
+							<li>Custom analytics</li>
+							<li>24/7 phone support</li>
+							<li>Dedicated manager</li>
+							<li>SLA guarantee</li>
+						</ul>
+						<button class="pricing-button">Contact Sales</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer>
+			<div class="footer-container">
+				<div class="footer-section">
+					<h4>Product</h4>
+					<ul>
+						<li><a href="#">Features</a></li>
+						<li><a href="#">Pricing</a></li>
+						<li><a href="#">Security</a></li>
+						<li><a href="#">Roadmap</a></li>
+					</ul>
+				</div>
+
+				<div class="footer-section">
+					<h4>Company</h4>
+					<ul>
+						<li><a href="#">About</a></li>
+						<li><a href="#">Blog</a></li>
+						<li><a href="#">Careers</a></li>
+						<li><a href="#">Contact</a></li>
+					</ul>
+				</div>
+
+				<div class="footer-section">
+					<h4>Resources</h4>
+					<ul>
+						<li><a href="#">Documentation</a></li>
+						<li><a href="#">API Reference</a></li>
+						<li><a href="#">Community</a></li>
+						<li><a href="#">Support</a></li>
+					</ul>
+				</div>
+
+				<div class="footer-section">
+					<h4>Legal</h4>
+					<ul>
+						<li><a href="#">Privacy</a></li>
+						<li><a href="#">Terms</a></li>
+						<li><a href="#">Cookies</a></li>
+						<li><a href="#">Licenses</a></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="footer-bottom">
+				<p>&copy; 2024 SaasKit. All rights reserved.</p>
+			</div>
+		</footer>
 
 		<!-- Load the widget -->
 		<script
 			src="./dist/loader.global.js"
 			data-tour-id="mock-tour-001"
-			data-api-url="http://localhost:3000/mock-api/tours/mock-tour-001/index.json"
+			data-api-url="http://localhost:50802/mock-api/tours/mock-tour-001/index.json"
 		></script>
 	</body>
 </html>

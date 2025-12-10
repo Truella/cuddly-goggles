@@ -1,5 +1,9 @@
+import '../src/styles/completion.css'
+import '../src/styles/overlay.css'
+import '../src/styles/tooltip.css'
+import '../src/styles/highlight.css'
 import { TourEngine } from "./core/index";
-import type { WidgetTour, WidgetTourStep } from "./types";
+import type { WidgetTour } from "./types";
 class TourLoader {
 	private apiBaseUrl: string;
 

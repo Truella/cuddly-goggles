@@ -1,13 +1,41 @@
+/* Overlay with Dynamic Cutout Support */
+
 .tour-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 999990;
-  animation: fadeOverlay 0.2s ease-out;
+  z-index: 2147483000;
+  background: rgba(0, 0, 0, 0.5);
+  transition: clip-path 280ms ease, opacity 280ms ease;
+  animation: fadeOverlay 0.3s ease-out;
 }
 
 @keyframes fadeOverlay {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from { 
+    opacity: 0; 
+  }
+  to { 
+    opacity: 1; 
+  }
+}
+
+/* Smooth fade out */
+.tour-overlay.fading-out {
+  opacity: 0;
+}
+
+/* Different opacity levels for emphasis */
+.tour-overlay.emphasis-high {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.tour-overlay.emphasis-medium {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.tour-overlay.emphasis-low {
+  background: rgba(0, 0, 0, 0.3);
 }
